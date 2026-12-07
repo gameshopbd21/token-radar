@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Token Radar — Pricing Launches That Haven't Happened</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="dish" aria-hidden="true"><span class="sweep"></span><span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span></div>
+    <div>
+      <h1>Ghost Token Radar</h1>
+      <p class="sub">Pricing launches that haven't happened — every protocol with no token on record, valued as if it launched today, with the farm plan to be ready if it ever does.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Snapshot summary"></section>
+
+<section class="model" aria-label="How the implied value is built">
+  <div class="formula">
+    <strong>Implied value</strong>
+    <span class="eq">TVL <i>×</i> peer multiple <i>×</i> saturation <i>×</i> 7-day growth <i>×</i> maturity <i>×</i> chain breadth</span>
+  </div>
+  <p>The peer multiple is the median market-cap/TVL of already-tokenized protocols in the same category, log-shrunk toward the global median so one loud peer cannot dominate. Saturation discounts mega-TVL, growth reads the snapshot's 7-day TVL change, maturity rewards years run with no token recorded, breadth counts chains. Tokenized protocols are never ranked — they only price their pre-token peers. This is a conditional value if a token launched on today's record, never a prediction that one will.</p>
+  <details>
+    <summary>Category peer multiples used by the model</summary>
+    <div class="mults" id="mults"></div>
+  </details>
+</section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <div class="seg" role="group" aria-label="Board segment">
+    <button type="button" data-seg="all" class="on">All pre-token</button>
+    <button type="button" data-seg="watchlist">Watchlist $50M+</button>
+    <button type="button" data-seg="early">Early &lt; $50M</button>
+  </div>
+  <label class="field grow"><span>Search</span><input id="q" type="search" placeholder="Protocol, category or chain…" autocomplete="off"></label>
+  <label class="field"><span>Category</span><select id="cat"></select></label>
+  <label class="field"><span>Chain</span><select id="chain"></select></label>
+  <label class="field"><span>Sort by</span>
+    <select id="sort">
+      <option value="rank">Implied value (rank)</option>
+      <option value="score">Ghost score</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age, no token</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </label>
+  <button type="button" id="reset" class="ghost">Reset</button>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <div class="board-head">
+      <h2 id="boardTitle">The Ghost Board</h2>
+      <p id="boardCount" class="count"></p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th class="num">Rank</th><th>Protocol</th><th class="num">Implied value</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Score</th><th></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No protocol matches this filter. <button type="button" id="emptyReset" class="linklike">Clear the filter</button></p>
+    </div>
+    <p class="foot">Every watchlist protocol is on this board; Ghost Token Radar also ranks the eligible pre-token protocols below the $50M floor. “Records no token” is DefiLlama's record in the sealed snapshot, not proof a token does not exist. Farm plans are research checklists, not financial advice — verify contracts from official sources before depositing.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
